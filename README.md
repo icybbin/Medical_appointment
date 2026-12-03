@@ -14,22 +14,6 @@ This repository demonstrates an end-to-end data analytics pipeline using Python,
 *   **SQL (`medical.sql`)**: 負責核心數據指標的撈取與高級分析（Advanced Querying）。分析患者年齡、預約週期、簡訊通知（SMS）與赴約率之間的關聯性。
 *   **Tableau (`medical_tableau_analysis.twb`)**: 將分析結果轉化為動態商業儀表板（Interactive Dashboard），提供決策者一目了然的視覺化洞察。
 
----
-
-##  How to Run Python Script (如何運行 Python 主程式)
-
-1. Clone this repository to your local machine. (將此儲存庫下載至本機)
-2. Ensure you have **Pandas** installed: (確保已安裝 Pandas 套件)
-
-```bash
-pip install pandas
-```
-
-3. Run the automation script: (執行主程式)
-
-```bash
-python main.py
-```
 
 ---
 
