@@ -107,6 +107,49 @@ ALL: <img width="746" height="547" alt="image" src="https://github.com/user-atta
 By selecting **`High Risk`** in the interactive **Risk Tier** filter, clinic staff can dynamically isolate high-risk appointments and generate an actionable daily call list:
 high risk: <img width="750" height="548" alt="image" src="https://github.com/user-attachments/assets/b2450a99-460e-4e5b-b80f-ce4d8e6c603b" />
 * **Executive KPI Overview:** Across the entire dataset of **110,521** appointments, the baseline no-show rate is **20.19%** with an average lead time of **10.18 days**. When filtered specifically to the **`High Risk`** tier (**46,545** appointments), the actual no-show rate jumps to **29.20%** (with an average lead time of **12.38 days**)—confirming the predictive accuracy of the SQL risk-scoring model.
-* **Temporal & Geographic Breakdowns:** Visualizes no-show spikes across weekdays (highlighting **Friday** and **Monday**), the sharp upward trajectory across lead-time buckets (peaking at **32.06%** for `8+ days`), and high-risk geographic hotspots among the **Top 15 Neighbourhoods**.
+* **Temporal & Geographic Breakdowns:** Visualizes no-show spikes across weekdays (highlighting **Friday** and **Monday**), the sharp upward trajectory across lead-time buckets (peaking at **32.06%** for `8+ days`), and high-risk
+* geographic hotspots among the **Top 15 Neighbourhoods**.
 * **Actionable Patient Filter:** Integrates the `v_appointment_risk` view directly into the bottom-right panel, displaying `AppointmentID`, `Neighbourhood`, `Prior No-Shows`, and `Risk Tier` so front-desk staff can export prioritized confirmation call lists with a single click.
+
+
+## 6. Executive Business Report: Capacity Leakage, Root-Cause Diagnosis & Operational Strategy
+
+### (1) Executive Summary & Business Impact
+Across **110,521** scheduled appointments, **22,314** resulted in unnotified no-shows—representing a **20.19% capacity leakage rate** (roughly 1 in 5 clinical slots wasted). For healthcare providers operating on fixed clinician overhead, this translates directly into **underutilized physician hours, delayed patient access, and preventable revenue loss**.
+
+To move from reactive scheduling to proactive capacity management, this analysis isolated the structural drivers of absenteeism and deployed a **rule-based risk-scoring engine (`v_appointment_risk`)** integrated with **Tableau**. The model successfully isolates a `High Risk` cohort (**46,545 appointments**) exhibiting a **29.20% no-show rate**—outperforming the clinic baseline by **+9.01 percentage points** and enabling targeted, high-ROI front-desk interventions.
+
+---
+
+### (2) Root-Cause Diagnosis: Where Is Clinical Capacity Being Lost?
+
+#### A. The Booking Lead-Time Bottleneck (Primary Revenue & Capacity Driver)
+* **Empirical Evidence:** Same-day appointments achieve a **95.35% utilization rate** (`4.65%` no-show). However, introducing just a **1–3 day** wait triggers a nearly fivefold spike in absenteeism (**22.89%**), escalating to **25.20%** within a week and peaking at **32.06%** for lead times of **8+ days**.
+* **Commercial Implication:** The `8+ days` segment represents the clinic's largest booking volume (**39,774 visits**) alongside its lowest conversion rate. Long lead times create a dual operational penalty: patients either forget their appointments or resolve their acute symptoms elsewhere without canceling, leaving clinics unable to backfill vacated slots.
+
+#### B. Diminishing ROI of Legacy One-Way SMS Workflows
+* **Empirical Evidence:** Appointments triggered with an automated SMS recorded a **27.57%** no-show rate versus **16.70%** for non-SMS bookings.
+* **Commercial Implication:** Rather than indicating a negative treatment effect, this reflects **workflow selection bias**—automated SMS alerts are exclusively deployed for advance bookings (which carry high baseline lead-time risk). More critically, it reveals a **communication ROI gap**: passive, one-way SMS notifications fail to prompt behavioral commitment or capture early cancellations among long-lead patients.
+
+#### C. Demographic & Spatiotemporal Friction
+* **Demographic Concentration:** Absenteeism is heavily skewed toward working-age and younger cohorts—specifically **Teens (25.95%)** and **Young Adults (23.13%)**, the latter representing **28,868** appointments and the largest absolute volume of missed visits. Conversely, **Seniors (60+)** demonstrate superior schedule adherence (**15.31%** no-show rate).
+* **Temporal & Geographic Hotspots:** Capacity leakage spikes at the boundaries of the workweek—**Fridays (21.23%)** and **Mondays (20.64%)**—and concentrates in specific urban clusters. High-volume neighbourhoods such as **ITARARÉ** (**26.27%** across 3,514 visits) and **JESUS DE NAZARETH** (**24.40%** across 2,853 visits), alongside peak-rate **SANTOS DUMONT (28.92%)**, represent disproportionate drags on regional clinic efficiency.
+
+---
+
+### (3) Strategic Roadmap & Resource Allocation Plan
+
+To recapture lost clinical capacity without inflating administrative overhead, clinic leadership should transition from uniform scheduling to a **tiered, risk-adjusted operational model**:
+
+| Strategic Pillar | Target Cohort & Scope | Operational Execution | Quantified Commercial Impact |
+| :--- | :--- | :--- | :--- |
+| **1. Tiered Outbound Triage** | **`High Risk` Tier**<br>*(46,545 visits; 29.20% no-show rate)* | Integrate the Tableau `High-Risk Patient Filter` into daily front-desk workflows to execute **48-hour pre-visit confirmation calls** for patients with $\ge 50\%$ historical no-show rates or $\ge 8$-day lead times. | Concentrates human labor strictly on the top-risk segment; converting just **15%–20%** of projected `High Risk` no-shows recaptures **~2,000–2,700 clinical hours**. |
+| **2. Two-Way Digital Engagement** | **Long-Lead (`8+ days`) & Youth Cohorts**<br>*(Teens 25.95%; Young Adults 23.13%)* | Replace passive one-way SMS with **automated two-way interactive prompts** (7 days and 48 hours prior) allowing one-tap confirmation or instant rescheduling. | Converts silent no-shows into **early cancellations**, enabling dynamic waitlist backfilling with high-converting same-day patients (**95.35%** show rate). |
+| **3. Dynamic Overbooking & Localized Access** | **Fridays (21.23%), Mondays (20.64%) & Top Risk Hubs**<br>*(ITARARÉ, JESUS DE NAZARETH)* | Apply **algorithmic overbooking buffers** (e.g., 10%–12% buffer) on high-attrition Mondays/Fridays and high-risk urban clinics, paired with local transit reminders. | Maximizes physician utilization and fixed-asset ROI during peak attrition windows without causing bottlenecks on stable mid-week days. |
+
+---
+
+### (4) Analytical Limitations & Roadmap to Predictive ML
+* **Current Scope Constraints:** The underlying dataset lacks granular clinical metadata—such as appointment specialty (primary care vs. specialist), time-of-day blocks (AM vs. PM), and local weather patterns—which are known drivers of outpatient attendance.
+* **Phase 2 Roadmap (Machine Learning Deployment):** Transition the heuristic SQL rules in `v_appointment_risk` into a supervised **Classification Pipeline (XGBoost / Logistic Regression)** in Python. Assigning calibrated **no-show probability scores (0%–100%)** to each appointment will enable automated, dynamic overbooking thresholds tailored to each clinic's real-time capacity.
 
