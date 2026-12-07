@@ -27,7 +27,9 @@ This repository demonstrates an end-to-end data analytics pipeline using Python,
 Before diving into the analysis, the raw dataset (110,522 records) underwent a thorough data cleaning and preprocessing phase to ensure accuracy and consistency:
 
 ## 1. Initial Data Exploration & Inspection
+
 <img width="278" height="258" alt="image" src="https://github.com/user-attachments/assets/a1e4b9b8-dedd-4f14-9355-c4aa706e02db" />
+
 Before modifying the dataset, an initial inspection was conducted to understand the data structure and volume:
 1. **Handling Missing & Null Values:** Checked for incomplete records and standardized blank fields to prevent calculation errors.
 2. **Removing Duplicates:** Identified and removed duplicate entries so each record represents a unique case.
