@@ -1,14 +1,11 @@
 # Medical Appointment Data Analytics Project
 
 Here is a comprehensive data analytics project focused on predicting and analyzing medical appointment no-shows. 
-這是一個完整的醫療預約數據分析作品集，旨在透過數據找出患者不赴約（No-show）的核心原因與趨勢。
-
 ---
 
 ##  Project Structure & Tech Stack 
 
 This repository demonstrates an end-to-end data analytics pipeline using Python, SQL, and Tableau:
-本專案展示了從數據清洗、資料庫分析到前端視覺化的完整商業分析流程：
 
 *   **Python (`main.py`)**: 負責前期的環境調教（Robust Environment Configuration）與自動化數據鏈結。使用 **Pandas** 進行數據讀取與初步特徵檢查（Data Inspection），並建立自動化防錯機制（Try-Catch block）。
 *   **SQL (`medical.sql`)**: 負責核心數據指標的撈取與高級分析（Advanced Querying）。分析患者年齡、預約週期、簡訊通知（SMS）與赴約率之間的關聯性。
