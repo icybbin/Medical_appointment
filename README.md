@@ -98,3 +98,15 @@ To translate these exploratory insights into an operational tool for clinic staf
   2. **Chronic No-Show Risk (Short Lead Time + Poor History):** `PatientId = 7695325541614` (DA PENHA) booked a **same-day** visit (`lead_time_days = 0`), yet was accurately flagged due to a **50% prior no-show rate**.
   3. **Long-Wait Forgetfulness Risk (Reliable History + Extreme Lead Time):** `PatientId = 3376224477447` (ILHA DE SANTA MARIA) attended their previous visit (`0.00` prior no-show rate), but faces a **43-day** wait time, warranting a proactive confirmation call.
 <img width="680" height="251" alt="image" src="https://github.com/user-attachments/assets/76100080-2efa-4de0-83e3-45e21e2e10b6" />
+
+## 5. Interactive Dashboard & Strategic Recommendations (Tableau)
+To bridge the gap between SQL data engineering and day-to-day clinic operations, I connected the cleaned dataset and the `v_appointment_risk` SQL view to **Tableau** to build an interactive **Appointment No-Show Dashboard**.
+ALL: <img width="746" height="547" alt="image" src="https://github.com/user-attachments/assets/2343b532-b548-4436-8279-8f8530259547" />
+
+### Interactive Filtering & Model Validation (`High Risk` View)
+By selecting **`High Risk`** in the interactive **Risk Tier** filter, clinic staff can dynamically isolate high-risk appointments and generate an actionable daily call list:
+high risk: <img width="750" height="548" alt="image" src="https://github.com/user-attachments/assets/b2450a99-460e-4e5b-b80f-ce4d8e6c603b" />
+* **Executive KPI Overview:** Across the entire dataset of **110,521** appointments, the baseline no-show rate is **20.19%** with an average lead time of **10.18 days**. When filtered specifically to the **`High Risk`** tier (**46,545** appointments), the actual no-show rate jumps to **29.20%** (with an average lead time of **12.38 days**)—confirming the predictive accuracy of the SQL risk-scoring model.
+* **Temporal & Geographic Breakdowns:** Visualizes no-show spikes across weekdays (highlighting **Friday** and **Monday**), the sharp upward trajectory across lead-time buckets (peaking at **32.06%** for `8+ days`), and high-risk geographic hotspots among the **Top 15 Neighbourhoods**.
+* **Actionable Patient Filter:** Integrates the `v_appointment_risk` view directly into the bottom-right panel, displaying `AppointmentID`, `Neighbourhood`, `Prior No-Shows`, and `Risk Tier` so front-desk staff can export prioritized confirmation call lists with a single click.
+
