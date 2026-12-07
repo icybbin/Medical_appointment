@@ -114,12 +114,16 @@ To translate these exploratory insights into an operational tool for clinic staf
 
 ## 5. Interactive Dashboard & Strategic Recommendations (Tableau)
 To bridge the gap between SQL data engineering and day-to-day clinic operations, I connected the cleaned dataset and the `v_appointment_risk` SQL view to **Tableau** to build an interactive **Appointment No-Show Dashboard**.
+
 ALL:
+
 <img width="746" height="547" alt="image" src="https://github.com/user-attachments/assets/2343b532-b548-4436-8279-8f8530259547" />
 
 ### Interactive Filtering & Model Validation (`High Risk` View)
 By selecting **`High Risk`** in the interactive **Risk Tier** filter, clinic staff can dynamically isolate high-risk appointments and generate an actionable daily call list:
+
 high risk: 
+
 <img width="750" height="548" alt="image" src="https://github.com/user-attachments/assets/b2450a99-460e-4e5b-b80f-ce4d8e6c603b" />
 
 * **Executive KPI Overview:** Across the entire dataset of **110,521** appointments, the baseline no-show rate is **20.19%** with an average lead time of **10.18 days**. When filtered specifically to the **`High Risk`** tier (**46,545** appointments), the actual no-show rate jumps to **29.20%** (with an average lead time of **12.38 days**)—confirming the predictive accuracy of the SQL risk-scoring model.
